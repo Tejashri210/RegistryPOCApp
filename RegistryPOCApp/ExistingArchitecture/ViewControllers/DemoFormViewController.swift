@@ -22,6 +22,15 @@ class DemoFormViewController: FormViewController {
         title = "Registration (Switch-Based)"
         navigationItem.largeTitleDisplayMode = .always
         
+        // Add back button (same as Registry version)
+        let backButton = UIBarButtonItem(
+            title: "Back",
+            style: .plain,
+            target: self,
+            action: #selector(backButtonTapped)
+        )
+        navigationItem.leftBarButtonItem = backButton
+        
         // Add validate button
         let validateButton = UIBarButtonItem(
             title: "Validate",
@@ -33,6 +42,12 @@ class DemoFormViewController: FormViewController {
     }
     
     // MARK: - Actions
+    @objc private func backButtonTapped() {
+        print("🔙 Back button tapped - dismissing modal")
+        // Since this is presented modally, we need to dismiss instead of pop
+        dismiss(animated: true)
+    }
+    
     @objc private func validateForm() {
         // Trigger validation for all fields
         validateMe.onNext(())
